@@ -35,8 +35,6 @@
     a.key:active{translate:0 3px}
     a.key:focus-visible{outline:3px solid #3f86b8;outline-offset:3px}
     .n{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;font-size:17px;text-shadow:none;color:#3a2a20;background:#ffdf46}
-    .code{margin:16px 0 0;font-size:16px}
-    .code b{font-weight:400;letter-spacing:.12em;color:#3a2a20;user-select:all;-webkit-user-select:all}
     .small{margin:12px 0 0;font:400 13px/1.4 -apple-system,system-ui,sans-serif}
     .small a{color:#2b6690}
     [hidden]{display:none!important}
@@ -53,12 +51,11 @@
     <p id="line">The parcel puzzle for iPhone and iPad.</p>
     <a class="key" id="get" href="https://apps.apple.com/app/id6847035013"><span class="n" hidden>1</span>Get the free game</a>
     <a class="key cream" id="claim" href="#" hidden><span class="n">2</span>Claim my gift</a>
-    <p class="code" id="code" hidden>Gift code <b></b></p>
     <p class="small" id="note" role="status" hidden></p>
     <p class="small"><span id="desk" hidden>Open this page on your iPhone or iPad to claim the gift. </span><a href="https://pommigos.com/parcel-out/privacy/">Privacy</a> · <a href="https://pommigos.com/parcel-out/terms/">Terms</a></p>
   </main>
   <script>
-    // The code only travels in the link. This page stores nothing and sends nothing.
+    // The code in the link says who sent it. Players never see it. It only travels in the link. This page stores nothing and sends nothing.
     // "Get the free game" copies the link, so the game can offer to paste it on its first launch.
     var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase(), $ = function (id) { return document.getElementById(id) }
     if (/^[A-HJ-NP-Z2-9]{6}$/.test(code)) {
@@ -69,13 +66,11 @@
       $('claim').hidden = !apple
       $('desk').hidden = apple
       document.querySelector('.n').hidden = !apple
-      $('code').hidden = false
-      $('code').querySelector('b').textContent = code
       var say = function (text) { $('note').textContent = text; $('note').hidden = false }
       if (apple) {
         $('get').addEventListener('click', function () {
           if (navigator.clipboard) navigator.clipboard.writeText('https://pommigos.com/parcel-out/gift/?c=' + code).then(function () {
-            say('Your gift link is copied. Open the game and tap Paste invite.')
+            say('Your invite is copied. Open the game and tap Paste invite.')
           }, function () {})
         })
         // Without the game, the claim key has nothing to open.
