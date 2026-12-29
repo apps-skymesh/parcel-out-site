@@ -51,13 +51,15 @@
     <img class="chest" src="chest.webp" alt="">
     <h1 id="head">Slide. Sort. Deliver.</h1>
     <p id="line">The parcel puzzle for iPhone and iPad.</p>
-    <a class="key" href="https://apps.apple.com/app/id6847035013"><span class="n" hidden>1</span>Get the free game</a>
+    <a class="key" id="get" href="https://apps.apple.com/app/id6847035013"><span class="n" hidden>1</span>Get the free game</a>
     <a class="key cream" id="claim" href="#" hidden><span class="n">2</span>Claim my gift</a>
     <p class="code" id="code" hidden>Gift code <b></b></p>
+    <p class="small" id="note" role="status" hidden></p>
     <p class="small"><span id="desk" hidden>Open this page on your iPhone or iPad to claim the gift. </span><a href="https://pommigos.com/parcel-out/privacy/">Privacy</a> · <a href="https://pommigos.com/parcel-out/terms/">Terms</a></p>
   </main>
   <script>
     // The code only travels in the link. This page stores nothing and sends nothing.
+    // "Get the free game" copies the link, so the game can offer to paste it on its first launch.
     var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase(), $ = function (id) { return document.getElementById(id) }
     if (/^[A-HJ-NP-Z2-9]{6}$/.test(code)) {
       var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
@@ -69,6 +71,18 @@
       document.querySelector('.n').hidden = !apple
       $('code').hidden = false
       $('code').querySelector('b').textContent = code
+      var say = function (text) { $('note').textContent = text; $('note').hidden = false }
+      if (apple) {
+        $('get').addEventListener('click', function () {
+          if (navigator.clipboard) navigator.clipboard.writeText('https://pommigos.com/parcel-out/gift/?c=' + code).then(function () {
+            say('Your gift link is copied. Open the game and tap Paste invite.')
+          }, function () {})
+        })
+        // Without the game, the claim key has nothing to open.
+        $('claim').addEventListener('click', function () {
+          setTimeout(function () { if (!document.hidden) say('Get the game first, then come back and claim your gift.') }, 1500)
+        })
+      }
     }
   </script>
 </body>
