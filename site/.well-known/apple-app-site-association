@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["F36G3M2Y7Y.com.pommigos.parceljam"],
+        "components": [
+          { "/": "/invite*", "?": { "c": "??????" }, "comment": "An invite opens the game" },
+          { "/": "/gift*", "?": { "c": "??????" }, "comment": "So does an older one" }
+        ]
+      }
+    ]
+  }
+}
