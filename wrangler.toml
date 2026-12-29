@@ -1,0 +1,14 @@
+# parcel-out.pommigos.com: everything in site/ and nothing else.
+name = "parcel-out-pages"
+compatibility_date = "2026-12-01"
+# Only the game's own address. The automatic one carries the account's name.
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "parcel-out.pommigos.com", custom_domain = true }]
+
+[assets]
+directory = "./site"
+not_found_handling = "404-page"
+
+[observability]
+enabled = false
