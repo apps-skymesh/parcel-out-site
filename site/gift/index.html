@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A Gold Chest for you · Parcel Out!</title>
+  <meta name="description" content="Clear Level 5 of Parcel Out! and open a Gold Chest. Free for iPhone and iPad.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2c2560">
+  <meta name="apple-itunes-app" content="app-id=6847035013">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="I sent you a Gold Chest">
+  <meta property="og:description" content="Play Parcel Out! with me. Clear Level 5 and we both open one.">
+  <meta property="og:image" content="https://parcel-out.pommigos.com/gift/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    // One tap on a card goes straight to the App Store, once. Back here, Claim my gift is the main key.
+    // With the game installed, iOS opens it instead of this page (/.well-known/apple-app-site-association).
+    // The code in the link says who sent it. Players never see it. This page sends nothing.
+    var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase(), shop = 'https://apps.apple.com/app/id6847035013', back = false
+    if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) code = null
+    var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+    if (code) document.querySelector('meta[name="apple-itunes-app"]').content = 'app-id=6847035013, app-argument=parcelout://gift/' + code
+    if (code && apple) try {
+      back = sessionStorage.getItem('gift.' + code) === '1'
+      if (!back && document.visibilityState === 'visible') { sessionStorage.setItem('gift.' + code, '1'); back = true; location.href = shop }
+    } catch (e) { back = false } // Without storage it would send the player away every time, so the keys do the work.
+  </script>
+  <style>
+    @font-face{font-family:'Lilita One';src:url(LilitaOne-Regular.ttf);font-display:swap}
+    *{box-sizing:border-box}
+    html{background:#2c2560}
+    body{margin:0;min-height:100svh;display:flex;flex-direction:column;align-items:center;font:400 18px/1.35 'Lilita One',system-ui,sans-serif;color:#3a2a20;
+      background:linear-gradient(#2c256000 55%,#2c2560 82%),url(office.webp) 50% 0/auto 88svh no-repeat #2c2560}
+    .title{width:min(58vw,30svh,300px);height:auto;margin-top:calc(env(safe-area-inset-top) + 18px)}
+    .latcha{width:auto;height:min(40svh,360px);margin:-14px 0 -34px;filter:drop-shadow(0 10px 10px #120a2a88)}
+    .label{position:relative;width:min(100% - 28px,440px);margin:auto 0 calc(env(safe-area-inset-bottom) + 18px);padding:64px 20px 20px;text-align:center;border:0 solid transparent;border-top-width:9px;border-radius:30px;
+      background:linear-gradient(#fffcf3,#f6e6c8) padding-box,repeating-linear-gradient(115deg,#e4573d 0 14px,#fff6e3 14px 25px,#3f86b8 25px 39px,#fff6e3 39px 50px) border-box;
+      box-shadow:0 0 0 2px #a9794a,0 7px 0 2px #8a5c34,0 20px 40px #120a2a99}
+    .chest{position:absolute;left:50%;top:-78px;width:136px;height:auto;translate:-50% 0;filter:drop-shadow(0 8px 6px #2a160866)}
+    h1{margin:0;font-weight:400;font-size:clamp(28px,8.4vw,36px);line-height:1.05}
+    p{margin:8px 0 16px;color:#7a5233}
+    a.key{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;margin-top:12px;padding:6px 14px;border:2.5px solid transparent;border-radius:22px;font-size:23px;color:#fff;text-decoration:none;text-shadow:0 2px 2px #1b4a0e99;
+      background:linear-gradient(#a8ec5c,#5aad2e 34%,#3e8a21 82%,#4f9a2b) padding-box,linear-gradient(160deg,#fff4c2,#f2c062 22%,#a8641f 48%,#f6cf74 72%,#9a5418) border-box;
+      box-shadow:inset 0 1.5px #ffffff70,0 5px 0 #9a5f1f}
+    a.key.cream{color:#5a3a22;text-shadow:none;background:linear-gradient(#fffdf6,#fff1d6 55%,#ecd6ae) padding-box,linear-gradient(160deg,#fff4c2,#f2c062 22%,#a8641f 48%,#f6cf74 72%,#9a5418) border-box;box-shadow:inset 0 1.5px #ffffff70,0 5px 0 #8a5c34}
+    a.key:active{translate:0 3px}
+    a.key:focus-visible{outline:3px solid #3f86b8;outline-offset:3px}
+    .n{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;font-size:17px;text-shadow:none;color:#3a2a20;background:#ffdf46}
+    .small{margin:12px 0 0;font:400 13px/1.4 -apple-system,system-ui,sans-serif}
+    .small a{color:#2b6690}
+    [hidden]{display:none!important}
+    @media(min-aspect-ratio:1/1){body{background:linear-gradient(#2c256000 55%,#2c2560d9 90%),url(office.webp) 50% 40%/cover no-repeat #2c2560}}
+    @media(max-height:720px){body{background-size:auto,cover}.latcha{height:32svh;margin:-10px 0 -60px}.title{width:44vw}.chest{width:112px;top:-64px}.label{padding-top:50px}}
+  </style>
+</head>
+<body>
+  <img class="title" src="title.webp" width="720" height="420" alt="Parcel Out!">
+  <img class="latcha" src="latcha.webp" width="600" height="750" alt="">
+  <main class="label">
+    <img class="chest" src="chest.webp" alt="">
+    <h1 id="head">Slide. Sort. Deliver.</h1>
+    <p id="line">The parcel puzzle for iPhone and iPad.</p>
+    <a class="key" id="get" href="https://apps.apple.com/app/id6847035013"><span class="n" hidden>1</span>Get the free game</a>
+    <a class="key cream" id="claim" href="#" hidden><span class="n">2</span>Claim my gift</a>
+    <p class="small" id="note" role="status" hidden></p>
+    <p class="small"><span id="desk" hidden>Open this page on your iPhone or iPad to claim the gift. </span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+  </main>
+  <script>
+    // "Get the free game" copies the link, so the game can offer to paste it on its first launch.
+    var $ = function (id) { return document.getElementById(id) }
+    if (code) {
+      $('head').textContent = 'A Gold Chest for you'
+      $('line').textContent = back ? 'Got the game? Claim your gift, then clear Level 5 to open it.' : 'Get the game, claim your gift, then clear Level 5 to open it.'
+      $('claim').href = 'parcelout://gift/' + code
+      $('claim').hidden = !apple
+      $('desk').hidden = apple
+      document.querySelector('.n').hidden = !apple
+      if (back) { $('get').classList.add('cream'); $('claim').classList.remove('cream') }
+      var say = function (text) { $('note').textContent = text; $('note').hidden = false }
+      if (apple) {
+        $('get').addEventListener('click', function () {
+          if (navigator.clipboard) navigator.clipboard.writeText('https://parcel-out.pommigos.com/gift/?c=' + code).then(function () {
+            say('Your invite is copied. Open the game and tap Paste invite.')
+          }, function () {})
+        })
+        // Without the game, the claim key has nothing to open. With it, iOS asks first, so wait a little.
+        $('claim').addEventListener('click', function () {
+          setTimeout(function () { if (!document.hidden) say('No game yet? Get it first, then tap Claim my gift again.') }, 5000)
+        })
+      }
+    }
+  </script>
+</body>
+</html>
